@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using MySql.Data.MySqlClient;
+using Microsoft.EntityFrameworkCore;
 using BackOffice.Data;
 using BackOffice.Models;
 
@@ -19,8 +20,14 @@ namespace BackOffice.Controllers
             _context = context;
         }
 
+    [HttpGet]
+    public async Task<IActionResult> GetQuestions() {
+        List<Question> questions = await _context.Questions.ToListAsync();
+         return Ok(questions);
+    }
+
     [HttpPost]
-    public async Task<IActionResult> CreateUser([FromBody] QuestionDto dto) {
+    public async Task<IActionResult> CreateQuestion([FromBody] QuestionDto dto) {
         if (dto == null)
         return BadRequest(new { error = "ไม่มีข้อมูล" });
          try

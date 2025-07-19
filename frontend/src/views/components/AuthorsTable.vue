@@ -1,20 +1,17 @@
-<script setup>
-import ArgonButton from "@/components/ArgonButton.vue";
-import Modal from "@/views/components/Modal.vue";
-</script>
 <template>
   <div class="card">
     <div class="card-header pb-0">
       <div class="col-12 text-end">
-        <argon-button color="dark" variant="gradient" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+        <argon-button @click="showModal = true" color="dark" variant="gradient" type="button" class="btn btn-primary"
+          data-toggle="modal" data-target="#exampleModal">
           <i class="fas fa-plus me-2"></i>
           Add New question
         </argon-button>
-<!--         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+        <FormModal v-if="showModal" @done="handleModalDone" />
+        <!--         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
           Launch demo modal
         </button> -->
       </div>
-      <Modal></Modal>
       <h6>Authors table</h6>
     </div>
     <div class="card-body px-0 pt-0 pb-2">
@@ -26,10 +23,22 @@ import Modal from "@/views/components/Modal.vue";
                 Author
               </th>
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
-                Function
+                Function(หัวข้อคำถาม)
               </th>
               <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Status
+              </th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                Employed
+              </th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                Employed
+              </th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                Employed
+              </th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                Employed
               </th>
               <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Employed
@@ -38,23 +47,23 @@ import Modal from "@/views/components/Modal.vue";
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr v-for="q in questions" :key="q.id">
               <td>
                 <div class="d-flex px-2 py-1">
                   <div>
                     <img src="../../assets/img/team-2.jpg" class="avatar avatar-sm me-3" alt="user1" />
                   </div>
                   <div class="d-flex flex-column justify-content-center">
-                    <h6 class="mb-0 text-sm">John Michael</h6>
+                    <h6 class="mb-0 text-sm"> {{ q.question_Type }}</h6>
                     <p class="text-xs text-secondary mb-0">
-                      john@creative-tim.com
+
                     </p>
                   </div>
                 </div>
               </td>
               <td>
-                <p class="text-xs font-weight-bold mb-0">Manager</p>
-                <p class="text-xs text-secondary mb-0">Organization</p>
+                <!-- <p class="text-xs font-weight-bold mb-0">Manager</p> -->
+                <p class="text-xs text-secondary mb-0">{{ q.question_Title }}</p>
               </td>
               <td class="align-middle text-center text-sm">
                 <span class="badge badge-sm bg-gradient-success">Online</span>
@@ -62,154 +71,19 @@ import Modal from "@/views/components/Modal.vue";
               <td class="align-middle text-center">
                 <span class="text-secondary text-xs font-weight-bold">23/04/18</span>
               </td>
-              <td class="align-middle">
+              <td class="align-middle text-center">
                 <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
                   data-original-title="Edit user">Edit</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="d-flex px-2 py-1">
-                  <div>
-                    <img src="../../assets/img/team-3.jpg" class="avatar avatar-sm me-3" alt="user2" />
-                  </div>
-                  <div class="d-flex flex-column justify-content-center">
-                    <h6 class="mb-0 text-sm">Alexa Liras</h6>
-                    <p class="text-xs text-secondary mb-0">
-                      alexa@creative-tim.com
-                    </p>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <p class="text-xs font-weight-bold mb-0">Programator</p>
-                <p class="text-xs text-secondary mb-0">Developer</p>
-              </td>
-              <td class="align-middle text-center text-sm">
-                <span class="badge badge-sm bg-gradient-secondary">Offline</span>
               </td>
               <td class="align-middle text-center">
-                <span class="text-secondary text-xs font-weight-bold">11/01/19</span>
-              </td>
-              <td class="align-middle">
                 <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
                   data-original-title="Edit user">Edit</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="d-flex px-2 py-1">
-                  <div>
-                    <img src="../../assets/img/team-4.jpg" class="avatar avatar-sm me-3" alt="user3" />
-                  </div>
-                  <div class="d-flex flex-column justify-content-center">
-                    <h6 class="mb-0 text-sm">Laurent Perrier</h6>
-                    <p class="text-xs text-secondary mb-0">
-                      laurent@creative-tim.com
-                    </p>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <p class="text-xs font-weight-bold mb-0">Executive</p>
-                <p class="text-xs text-secondary mb-0">Projects</p>
-              </td>
-              <td class="align-middle text-center text-sm">
-                <span class="badge badge-sm bg-gradient-success">Online</span>
               </td>
               <td class="align-middle text-center">
-                <span class="text-secondary text-xs font-weight-bold">19/09/17</span>
-              </td>
-              <td class="align-middle">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">Edit</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="d-flex px-2 py-1">
-                  <div>
-                    <img src="../../assets/img/team-3.jpg" class="avatar avatar-sm me-3" alt="user4" />
-                  </div>
-                  <div class="d-flex flex-column justify-content-center">
-                    <h6 class="mb-0 text-sm">Michael Levi</h6>
-                    <p class="text-xs text-secondary mb-0">
-                      michael@creative-tim.com
-                    </p>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <p class="text-xs font-weight-bold mb-0">Programator</p>
-                <p class="text-xs text-secondary mb-0">Developer</p>
-              </td>
-              <td class="align-middle text-center text-sm">
-                <span class="badge badge-sm bg-gradient-success">Online</span>
+                <b-button variant="warning">Edit</b-button>
               </td>
               <td class="align-middle text-center">
-                <span class="text-secondary text-xs font-weight-bold">24/12/08</span>
-              </td>
-              <td class="align-middle">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">Edit</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="d-flex px-2 py-1">
-                  <div>
-                    <img src="../../assets/img/team-2.jpg" class="avatar avatar-sm me-3" alt="user5" />
-                  </div>
-                  <div class="d-flex flex-column justify-content-center">
-                    <h6 class="mb-0 text-sm">Richard Gran</h6>
-                    <p class="text-xs text-secondary mb-0">
-                      richard@creative-tim.com
-                    </p>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <p class="text-xs font-weight-bold mb-0">Manager</p>
-                <p class="text-xs text-secondary mb-0">Executive</p>
-              </td>
-              <td class="align-middle text-center text-sm">
-                <span class="badge badge-sm bg-gradient-secondary">Offline</span>
-              </td>
-              <td class="align-middle text-center">
-                <span class="text-secondary text-xs font-weight-bold">04/10/21</span>
-              </td>
-              <td class="align-middle">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">Edit</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="d-flex px-2 py-1">
-                  <div>
-                    <img src="../../assets/img/team-4.jpg" class="avatar avatar-sm me-3" alt="user6" />
-                  </div>
-                  <div class="d-flex flex-column justify-content-center">
-                    <h6 class="mb-0 text-sm">Miriam Eric</h6>
-                    <p class="text-xs text-secondary mb-0">
-                      miriam@creative-tim.com
-                    </p>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <p class="text-xs font-weight-bold mb-0">Programtor</p>
-                <p class="text-xs text-secondary mb-0">Developer</p>
-              </td>
-              <td class="align-middle text-center text-sm">
-                <span class="badge badge-sm bg-gradient-secondary">Offline</span>
-              </td>
-              <td class="align-middle text-center">
-                <span class="text-secondary text-xs font-weight-bold">14/09/20</span>
-              </td>
-              <td class="align-middle">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">Edit</a>
+                <b-button variant="danger">Delete</b-button>
               </td>
             </tr>
           </tbody>
@@ -218,3 +92,47 @@ import Modal from "@/views/components/Modal.vue";
     </div>
   </div>
 </template>
+
+<script>
+import axios from 'axios';
+import ArgonButton from '@/components/ArgonButton.vue'
+import FormModal from '@/views/components/Modal.vue'
+import { BButton } from 'bootstrap-vue-next'
+
+export default {
+  name: 'QuestionsTable',
+  components: {
+    ArgonButton,
+    BButton,
+    FormModal
+  },
+  data() {
+    return {
+      questions: [],
+      showModal: false,
+      isLoading: false
+    };
+  },
+  mounted() {
+    this.fetchQuestions();
+  },
+  methods: {
+    async fetchQuestions() {
+      this.isLoading = true
+      try {
+        const res = await axios.get('https://localhost:5275/api/questions');
+        this.questions = res.data;
+        console.log(res.data);
+      } catch (error) {
+        console.error('Error fetching questions:', error);
+      } finally {
+        this.isLoading = false  // ← จบการโหลด
+      }
+    },
+    handleModalDone() {
+      this.showModal = false
+      this.fetchQuestions()
+    },
+  },
+};
+</script>

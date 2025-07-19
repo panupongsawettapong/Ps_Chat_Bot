@@ -13,10 +13,10 @@
           <div class="modal-body">
             <!-- <input v-model="formData.name" placeholder="ชื่อ" required />
             <input v-model="formData.email" placeholder="อีเมล" required /> -->
-            <div>
+            <div class="mb-3">
               <label>ประเภทคำถาม</label>
-              <select v-model="formData.question_Type" class="form-select" required>
-                <option disabled value="">- กรุณาเลือกประเภทคำถาม -</option>
+              <select class="form-select" v-model="formData.question_type" required>
+                <option disabled value>- กรุณาเลือกประเภทคำถาม -</option>
                 <option value="สมัครงาน">สมัครงาน</option>
                 <option value="คุณภาพ/มาตรฐาน">คุณภาพ/มาตรฐาน</option>
                 <option value="ข้อมูลทั่วไป">ข้อมูลทั่วไป</option>
@@ -33,17 +33,17 @@
               <textarea v-model="formData.question_detail" class="form-control"
                 id="exampleFormControlTextarea1"></textarea>
             </div>
-            <div>
+            <div class="mb-3">
               <label>ชื่อผู้สอบถาม</label>
               <input v-model="formData.user_Name" type="text" class="form-control" id="exampleFormControlInput1"
                 placeholder="" required>
             </div>
-            <div>
+            <div class="mb-3">
               <label>อีเมล/เบอร์โทร (ไม่บังคับ)</label>
               <input v-model="formData.user_contact" type="text" class="form-control" id="exampleFormControlInput1"
                 placeholder="">
             </div>
-            <div>
+            <div class="mb-3">
               <label>ช่องทาง/แหล่งที่มา</label>
               <select class="form-select" v-model="formData.source_channel" required>
                 <option disabled value>- ช่องทาง/แหล่งที่มา -</option>
@@ -65,6 +65,13 @@
     </div>
   </div>
 </template>
+
+<style scoped>
+label {
+  display: block;
+  text-align: left;
+}
+</style>
 
 <script>
 import axios from 'axios';
@@ -93,7 +100,6 @@ export default {
             }
           });
         alert('บันทึกข้อมูลแล้ว!')
-        this.formData = { name: '', email: '' }
       } catch (error) {
         console.error(error)
         alert('เกิดข้อผิดพลาด')
