@@ -10,7 +10,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
         policy => policy
-            .WithOrigins("http://localhost:8080") // React & Vue dev server
+            .WithOrigins("http://localhost:8080","https://stupendous-cassata-7b07ac.netlify.app") // React & Vue dev server
             .AllowAnyHeader()
             .AllowAnyMethod());
 });
