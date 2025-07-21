@@ -74,7 +74,7 @@ label {
 </style>
 
 <script>
-import axios from 'axios';
+import api from '@/services/api';
 
 export default {
   data() {
@@ -93,7 +93,7 @@ export default {
   methods: {
     async submitForm() {
       try {
-        await axios.post('https://localhost:5275/api/Questions', this.formData,
+        await api.post('/Questions', this.formData,
           {
             headers: {
               'Content-Type': 'application/json'
