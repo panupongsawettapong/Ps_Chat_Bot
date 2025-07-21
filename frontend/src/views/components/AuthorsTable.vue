@@ -94,10 +94,11 @@
 </template>
 
 <script>
+import axios from 'axios';
 import ArgonButton from '@/components/ArgonButton.vue'
 import FormModal from '@/views/components/Modal.vue'
 import { BButton } from 'bootstrap-vue-next'
-import api from '@/services/api'
+//import api from '@/services/api'
 
 export default {
   name: 'QuestionsTable',
@@ -120,7 +121,7 @@ export default {
     async fetchQuestions() {
       this.isLoading = true
       try {
-        const res = await api.get('/questions');
+        const res = await axios.get('https://ps-chat-bot.onrender.com/api/questions');
         this.questions = res.data;
         console.log(res.data);
       } catch (error) {

@@ -74,7 +74,8 @@ label {
 </style>
 
 <script>
-import api from '@/services/api';
+import axios from 'axios';
+//import api from '@/services/api';
 
 export default {
   data() {
@@ -93,7 +94,7 @@ export default {
   methods: {
     async submitForm() {
       try {
-        await api.post('/Questions', this.formData,
+        await axios.post('https://ps-chat-bot.onrender.com/api/Questions', this.formData,
           {
             headers: {
               'Content-Type': 'application/json'
