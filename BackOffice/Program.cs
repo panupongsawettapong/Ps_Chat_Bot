@@ -45,4 +45,12 @@ app.UseCors("AllowNetlifyOrigin");
 //app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<MyDbContext>();
+    db.Database.EnsureCreated();
+}
+
 app.Run();
