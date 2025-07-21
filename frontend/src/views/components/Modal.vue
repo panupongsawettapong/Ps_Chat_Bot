@@ -94,7 +94,7 @@ export default {
   methods: {
     async submitForm() {
       try {
-        await axios.post('https://ps-chat-bot.onrender.com/api/Questions', this.formData,
+        await axios.post('https://peppy-tiramisu-91f4be.netlify.app/api/Questions', this.formData,
           {
             headers: {
               'Content-Type': 'application/json'
