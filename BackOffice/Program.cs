@@ -6,13 +6,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 
+// ✅ Add CORS Service
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
-        policy => policy
-            .WithOrigins("http://localhost:8080","https://stupendous-cassata-7b07ac.netlify.app") // React & Vue dev server
-            .AllowAnyHeader()
-            .AllowAnyMethod());
+    options.AddPolicy("AllowNetlifyOrigin", policy =>
+    {
+        policy.WithOrigins("https://stupendous-cassata-7b07ac.netlify.app")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
 
 // Add services to the container.
@@ -39,7 +41,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseCors("AllowAll");
+app.UseCors("AllowNetlifyOrigin");
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
