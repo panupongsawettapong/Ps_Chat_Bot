@@ -39,6 +39,20 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.Use(async (context, next) =>
+{
+    // ถ้าเข้าผ่าน HTTP
+    if (!context.Request.IsHttps)
+    {
+        var redirectUrl = "https://peppy-tiramisu-91f4be.netlify.app" + context.Request.Path + context.Request.QueryString;
+        context.Response.Redirect(redirectUrl, permanent: true);
+        return;
+    }
+
+    await next();
+});
+
+
 app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 app.UseAuthorization();
