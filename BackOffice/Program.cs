@@ -26,6 +26,13 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseMySql(
         builder.Configuration.GetConnectionString("DefaultConnection"),
+        new MySqlServerVersion(new Version(8, 0, 30))// ใช้ version ตรงกับ MySQL Server
+    )
+);
+
+/* builder.Services.AddDbContext<MyDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
         new MySqlServerVersion(new Version(8, 0, 30)),
         mySqlOptions => mySqlOptions.EnableRetryOnFailure(
             maxRetryCount: 5,
@@ -33,7 +40,7 @@ builder.Services.AddDbContext<MyDbContext>(options =>
             errorNumbersToAdd: null
         )
     )
-);
+); */
 
 var app = builder.Build();
 // Configure the HTTP request pipeline.
