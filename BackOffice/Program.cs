@@ -6,15 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 
-// ✅ Add CORS Service
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowNetlifyOrigin", policy =>
-    {
-        policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app","https://687dc630a90e37b6c7f0657f--peppy-tiramisu-91f4be.netlify.app/dashboard-default")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
+    options.AddPolicy("AllowAll",
+        policy => policy
+            .WithOrigins("https://peppy-tiramisu-91f4be.netlify.app/") // React & Vue dev server
+            .AllowAnyHeader()
+            .AllowAnyMethod());
 });
 
 // Add services to the container.
@@ -30,18 +28,6 @@ builder.Services.AddDbContext<MyDbContext>(options =>
     )
 );
 
-/* builder.Services.AddDbContext<MyDbContext>(options =>
-    options.UseMySql(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        new MySqlServerVersion(new Version(8, 0, 30)),
-        mySqlOptions => mySqlOptions.EnableRetryOnFailure(
-            maxRetryCount: 5,
-            maxRetryDelay: TimeSpan.FromSeconds(10),
-            errorNumbersToAdd: null
-        )
-    )
-); */
-
 var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -53,8 +39,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseCors("AllowNetlifyOrigin");
-//app.UseHttpsRedirection();
+app.UseCors("AllowAll");
+app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
