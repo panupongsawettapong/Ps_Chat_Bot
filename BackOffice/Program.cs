@@ -15,6 +15,18 @@ builder.Services.AddCors(options =>
                         .AllowAnyMethod());
 });
 
+// Add services to the container.
+builder.Services.AddControllers();
+//builder.Services.AddDbContext<QAContext>(o => o.UseInMemoryDatabase("QA"));
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+// builder.Services.AddDbContext<MyDbContext>(options =>
+//     options.UseMySql(
+//         builder.Configuration.GetConnectionString("DefaultConnection"),
+//         new MySqlServerVersion(new Version(8, 0, 30))// ใช้ version ตรงกับ MySQL Server
+//     )
+// );
 
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseMySql(
@@ -26,7 +38,8 @@ builder.Services.AddDbContext<MyDbContext>(options =>
                 maxRetryCount: 5,
                 maxRetryDelay: TimeSpan.FromSeconds(10),
                 errorNumbersToAdd: null);
-        }));
+        })
+);
 
 
 var app = builder.Build();
