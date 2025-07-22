@@ -6,13 +6,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 
-// เพิ่มบริการ CORS
+// 1. Add CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowNetlifyOrigin",
-        policy => policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app")
-                        .AllowAnyHeader()
-                        .AllowAnyMethod());
+    options.AddPolicy("AllowNetlify", policy =>
+    {
+        policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
 
 // Add services to the container.
@@ -39,7 +41,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseCors("AllowNetlifyOrigin");
+// 2. Use CORS
+app.UseCors("AllowNetlify");
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
