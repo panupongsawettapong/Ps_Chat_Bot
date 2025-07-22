@@ -6,13 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 
+// เพิ่มบริการ CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
-        policy => policy
-            .WithOrigins("https://peppy-tiramisu-91f4be.netlify.app/") // React & Vue dev server
-            .AllowAnyHeader()
-            .AllowAnyMethod());
+    options.AddPolicy("AllowNetlifyOrigin",
+        policy => policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod());
 });
 
 // Add services to the container.
@@ -39,7 +39,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseCors("AllowAll");
+app.UseCors("AllowNetlifyOrigin");
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
