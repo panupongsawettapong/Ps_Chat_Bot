@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowNetlifyOrigin",
-        policy => policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app")
+        policy => policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app","https://ps-chat-bot.onrender.com/api/questions")
                         .AllowAnyHeader()
                         .AllowAnyMethod());
 });
