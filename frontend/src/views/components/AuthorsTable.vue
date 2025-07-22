@@ -121,7 +121,7 @@ export default {
     async fetchQuestions() {
       this.isLoading = true
       try {
-        const res = await axios.get('https://peppy-tiramisu-91f4be.netlify.app/api/questions');
+        const res = await axios.get('https://ps-chat-bot.onrender.com/api/questions');
         this.questions = res.data;
         console.log(res.data);
       } catch (error) {
