@@ -11,7 +11,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowNetlify", policy =>
     {
-        policy.WithOrigins("https://peppy-tiramisu-91f4be.netlify.app")
+        policy.WithOrigins("https://687dc630a90e37b6c7f0657f--peppy-tiramisu-91f4be.netlify.app")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
