@@ -46,6 +46,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+// ✅ เพิ่มบรรทัดนี้ก่อน UseCors
+app.UseRouting();  // <<< สำคัญ
 app.UseCors("AllowNetlifyOrigin");
 app.UseHttpsRedirection();
 app.UseAuthorization();
