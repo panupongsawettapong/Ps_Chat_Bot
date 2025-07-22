@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowNetlifyOrigin",
-        policy => policy.SetIsOriginAllowed(_ => true)
+        policy => policy.WithOrigins( "http://localhost:8080","https://peppy-tiramisu-91f4be.netlify.app")
                         .AllowAnyHeader()
                         .AllowAnyMethod());
 });
@@ -24,7 +24,14 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseMySql(
         builder.Configuration.GetConnectionString("DefaultConnection"),
-        new MySqlServerVersion(new Version(8, 0, 30))// ใช้ version ตรงกับ MySQL Server
+        new MySqlServerVersion(new Version(8, 0, 30)),
+        mySqlOptions =>
+        {
+            mySqlOptions.EnableRetryOnFailure(
+                maxRetryCount: 5,
+                maxRetryDelay: TimeSpan.FromSeconds(10),
+                errorNumbersToAdd: null);
+        }// ใช้ version ตรงกับ MySQL Server
     )
 );
 
