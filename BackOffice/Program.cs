@@ -27,15 +27,21 @@ builder.Services.AddDbContext<MyDbContext>(options =>
         new MySqlServerVersion(new Version(8, 0, 30)),
         mySqlOptions =>
         {
-            mySqlOptions.EnableRetryOnFailure(
-                maxRetryCount: 5,
-                maxRetryDelay: TimeSpan.FromSeconds(10),
-                errorNumbersToAdd: null);
+            mySqlOptions.EnableRetryOnFailure();
         }// ใช้ version ตรงกับ MySQL Server
     )
 );
 
 var app = builder.Build();
+
+
+// ✅ เพิ่มบรรทัดนี้ก่อน UseCors
+app.UseRouting();  // <<< สำคัญ
+app.UseCors("AllowNetlifyOrigin");
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -46,10 +52,5 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// ✅ เพิ่มบรรทัดนี้ก่อน UseCors
-app.UseRouting();  // <<< สำคัญ
-app.UseCors("AllowNetlifyOrigin");
-app.UseHttpsRedirection();
-app.UseAuthorization();
-app.MapControllers();
+
 app.Run();
