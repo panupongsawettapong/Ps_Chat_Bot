@@ -16,10 +16,11 @@ namespace BackOffice.Models
         public string? User_Name { get; set; }
         public string? User_Contact { get; set; }
         public string? Attachment_Url { get; set; }
+        public string? Priority { get; set; }
         public string? Source_Channel { get; set; }
         public string? Ai_Category { get; set; }
         public DateTime Created_At { get; set; }
-        public DateTime? updated_at { get; set; }
+        public DateTime? Updated_At { get; set; }
         public string Status { get; set; }
     }
 }

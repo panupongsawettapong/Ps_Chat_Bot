@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\dev\\ps_hris\\backoffice\\BackOffice.csproj": {}
+    "C:\\dev\\ps_chat_bot\\backoffice\\BackOffice.csproj": {}
   },
   "projects": {
-    "C:\\dev\\ps_hris\\backoffice\\BackOffice.csproj": {
+    "C:\\dev\\ps_chat_bot\\backoffice\\BackOffice.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\dev\\ps_hris\\backoffice\\BackOffice.csproj",
+        "projectUniqueName": "C:\\dev\\ps_chat_bot\\backoffice\\BackOffice.csproj",
         "projectName": "BackOffice",
-        "projectPath": "C:\\dev\\ps_hris\\backoffice\\BackOffice.csproj",
+        "projectPath": "C:\\dev\\ps_chat_bot\\backoffice\\BackOffice.csproj",
         "packagesPath": "C:\\Users\\panupong.saw\\.nuget\\packages\\",
-        "outputPath": "C:\\dev\\ps_hris\\backoffice\\obj\\",
+        "outputPath": "C:\\dev\\ps_chat_bot\\backoffice\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\panupong.saw\\AppData\\Roaming\\NuGet\\NuGet.Config"

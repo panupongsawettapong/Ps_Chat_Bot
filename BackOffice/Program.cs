@@ -12,7 +12,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowNetlifyOrigin",
         policy => policy.WithOrigins( "http://localhost:8080","https://peppy-tiramisu-91f4be.netlify.app")
                         .AllowAnyHeader()
-                        .AllowAnyMethod());
+                        .AllowAnyMethod()
+        );
 });
 
 // Add services to the container.
@@ -35,8 +36,8 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 var app = builder.Build();
 
 
-// ✅ เพิ่มบรรทัดนี้ก่อน UseCors
-app.UseRouting();  // <<< สำคัญ
+
+app.UseRouting();
 app.UseCors("AllowNetlifyOrigin");
 app.UseHttpsRedirection();
 app.UseAuthorization();
