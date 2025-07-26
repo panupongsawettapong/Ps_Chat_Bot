@@ -16,17 +16,11 @@ const getRoute = () => {
 };
 </script>
 <template>
-  <div
-    class="collapse navbar-collapse w-auto h-auto h-100"
-    id="sidenav-collapse-main"
-  >
+  <div class="collapse navbar-collapse w-auto h-auto h-100" id="sidenav-collapse-main">
     <ul class="navbar-nav">
       <li class="nav-item">
-        <sidenav-item
-          to="/dashboard-default"
-          :class="getRoute() === 'dashboard-default' ? 'active' : ''"
-          :navText="isRTL ? 'لوحة القيادة' : 'Dashboard'"
-        >
+        <sidenav-item to="/dashboard-default" :class="getRoute() === 'dashboard-default' ? 'active' : ''"
+          :navText="isRTL ? 'لوحة القيادة' : 'Dashboard'">
           <template v-slot:icon>
             <i class="ni ni-tv-2 text-primary text-sm opacity-10"></i>
           </template>
@@ -34,20 +28,24 @@ const getRoute = () => {
       </li>
 
       <li class="nav-item">
-        <sidenav-item
-          to="/tables"
-          :class="getRoute() === 'tables' ? 'active' : ''"
-          :navText="isRTL ? 'الجداول' : 'คำถาม'"
-        >
+        <sidenav-item to="/categories" :class="getRoute() === 'categories' ? 'active' : ''"
+          :navText="isRTL ? 'الجداول' : 'categories'">
           <template v-slot:icon>
-            <i
-              class="ni ni-calendar-grid-58 text-warning text-sm opacity-10"
-            ></i>
+            <i class="ni ni-calendar-grid-58 text-warning text-sm opacity-10"></i>
           </template>
         </sidenav-item>
       </li>
 
       <li class="nav-item">
+        <sidenav-item to="/tables" :class="getRoute() === 'tables' ? 'active' : ''"
+          :navText="isRTL ? 'الجداول' : 'คำถาม'">
+          <template v-slot:icon>
+            <i class="ni ni-calendar-grid-58 text-warning text-sm opacity-10"></i>
+          </template>
+        </sidenav-item>
+      </li>
+
+      <!-- <li class="nav-item">
         <sidenav-item
           to="/billing"
           :class="getRoute() === 'billing' ? 'active' : ''"
@@ -57,7 +55,7 @@ const getRoute = () => {
             <i class="ni ni-credit-card text-success text-sm opacity-10"></i>
           </template>
         </sidenav-item>
-      </li>
+      </li> -->
 
       <!-- <li class="nav-item">
         <sidenav-item
@@ -140,25 +138,23 @@ const getRoute = () => {
   </div>
 
   <div class="pt-3 mx-3 mt-3 sidenav-footer">
-    <sidenav-card
-      :card="{
-        title: 'Need Help?',
-        description: 'Please check our docs',
-        links: [
-          {
-            label: 'Documentation',
-            route:
-              'https://www.creative-tim.com/learning-lab/vue/overview/argon-dashboard/',
-            color: 'dark',
-          },
-          {
-            label: 'Buy now',
-            route:
-              'https://www.creative-tim.com/product/vue-argon-dashboard-pro?ref=vadp',
-            color: 'success',
-          },
-        ],
-      }"
-    />
+    <sidenav-card :card="{
+      title: 'Need Help?',
+      description: 'Please check our docs',
+      links: [
+        {
+          label: 'Documentation',
+          route:
+            'https://www.creative-tim.com/learning-lab/vue/overview/argon-dashboard/',
+          color: 'dark',
+        },
+        {
+          label: 'Buy now',
+          route:
+            'https://www.creative-tim.com/product/vue-argon-dashboard-pro?ref=vadp',
+          color: 'success',
+        },
+      ],
+    }" />
   </div>
 </template>
