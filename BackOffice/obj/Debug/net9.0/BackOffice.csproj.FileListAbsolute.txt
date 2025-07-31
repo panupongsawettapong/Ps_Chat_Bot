@@ -820,3 +820,4 @@ C:\dev\ps_chat_bot\backoffice\obj\Debug\net9.0\refint\BackOffice.dll
 C:\dev\ps_chat_bot\backoffice\obj\Debug\net9.0\BackOffice.pdb
 C:\dev\ps_chat_bot\backoffice\obj\Debug\net9.0\BackOffice.genruntimeconfig.cache
 C:\dev\ps_chat_bot\backoffice\obj\Debug\net9.0\ref\BackOffice.dll
+C:\dev\ps_chat_bot\backoffice\bin\Debug\net9.0\frontend\package.json
