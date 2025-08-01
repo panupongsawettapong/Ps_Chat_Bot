@@ -25,26 +25,11 @@
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Question_Type
               </th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
+               <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
                 Question_Title
               </th>
               <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                Email
-              </th>
-              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                Source_Channel
-              </th>
-              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Created_At
-              </th>
-              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                Partial
-              </th>
-              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                Status
-              </th>
-              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                Send_Ai
               </th>
               <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Edit
@@ -69,34 +54,15 @@
                 <div class="d-flex flex-column justify-content-center">
                   <h6 class="mb-0 text-sm"> {{ q.question_Type }}</h6>
                   <p class="text-xs text-secondary mb-0">
-
                   </p>
                 </div>
               </td>
-              <td>
+               <td>
                 <!-- <p class="text-xs font-weight-bold mb-0">Manager</p> -->
                 <p class="text-xs text-secondary mb-0">{{ q.question_Title }}</p>
               </td>
               <td class="align-middle text-center">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">{{ q.user_Contact }}</a>
-              </td>
-              <td class="align-middle text-center">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">{{ q.source_Channel }}</a>
-              </td>
-              <td class="align-middle text-center">
                 <span class="text-secondary text-xs font-weight-bold">{{ formatDateYMD(q.created_At) }}</span>
-              </td>
-              <td class="align-middle text-center">
-                <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip"
-                  data-original-title="Edit user">{{ q.priority }}</a>
-              </td>
-              <td class="align-middle text-center text-sm">
-                <span class="badge badge-sm bg-gradient-success">Online</span>
-              </td>
-              <td class="align-middle text-center">
-                <b-button variant="info">Send_Question</b-button>
               </td>
               <td class="align-middle text-center">
                 <b-button variant="warning" @click="openEdit(q.id)">Edit</b-button>
@@ -146,7 +112,7 @@
 <script>
 import axios from 'axios';
 import ArgonButton from '@/components/ArgonButton.vue';
-import FormModal from '@/views/components/Modal.vue';
+import FormModal from '@/views/components/CategoriesModal.vue';
 import ConfirmModal from '@/views/components/ConfirmModal.vue';
 import { BButton } from 'bootstrap-vue-next';
 
