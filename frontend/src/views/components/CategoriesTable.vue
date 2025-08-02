@@ -208,14 +208,14 @@ export default {
 
 <style scoped>
 .pagination .page-item.active .page-link {
-  background-color: #5e72e4;
+  background-color: #502d1e;
   /* สีธีม argon */
-  border-color: #5e72e4;
+  border-color: #502d1e;
   color: #fff;
 }
 
 .pagination .page-link {
-  color: #5e72e4;
+  color: #502d1e;
 }
 
 .pagination .page-link:hover {

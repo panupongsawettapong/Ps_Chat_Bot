@@ -27,9 +27,18 @@ const getRoute = () => {
         </sidenav-item>
       </li>
 
-      <li class="nav-item">
+       <li class="nav-item">
         <sidenav-item to="/categories" :class="getRoute() === 'categories' ? 'active' : ''"
-          :navText="isRTL ? 'الجداول' : 'categories'">
+          :navText="isRTL ? 'الجداول' : 'category'">
+          <template v-slot:icon>
+            <i class="ni ni-calendar-grid-58 text-warning text-sm opacity-10"></i>
+          </template>
+        </sidenav-item>
+      </li>
+      
+      <li class="nav-item">
+        <sidenav-item to="/categories_key" :class="getRoute() === 'Categories_key' ? 'active' : ''"
+          :navText="isRTL ? 'الجداول' : 'category_keywords'">
           <template v-slot:icon>
             <i class="ni ni-calendar-grid-58 text-warning text-sm opacity-10"></i>
           </template>

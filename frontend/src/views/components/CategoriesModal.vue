@@ -23,34 +23,6 @@
                                     <option value="อื่นๆ">อื่นๆ</option>
                                 </select>
                             </div>
-                            <div class="mb-3">
-                                <!-- <label for="exampleFormControlTextarea1" class="form-label">category_keywords – คำหลักที่เกี่ยวข้องกับแต่ละหมวดหมู่</label>
-                <textarea v-model="formData.question_Detail" class="form-control"
-                  id="exampleFormControlTextarea1" placeholder="ไอน้ำ,แรงดัน,boiler,หีบอ้อย,เครื่องหีบ,ความชื้น,สี,ความบริสุทธิ์ : พิมพ์ keyword แล้ว Enter"></textarea> -->
-
-                                <div class="form-group" @click="$refs.tagInput.focus()">
-                                    <label class="block mb-2 font-semibold text-gray-700">Keywords</label>
-                                    <div class="form-control d-flex flex-wrap align-items-center gap-2 py-2"
-                                        style="min-height: 50px;">
-                                        <span v-for="(tag, index) in tags" :key="index"
-                                            class="badge bg-primary text-white rounded-pill px-3 py-2 d-flex align-items-center">
-                                            {{ tag }}
-                                            <button @click="tags.splice(index, 1)" type="button"
-                                                class="btn-close btn-close-white btn-sm ms-2"
-                                                aria-label="Remove"></button>
-                                        </span>
-
-                                        <input ref="tagInput" v-model="input" @keydown.enter.prevent="addTag"
-                                            @keydown.tab.prevent="addTag" @keydown="handleKey"
-                                            class="border-0 flex-grow-1 form-control-sm"
-                                            placeholder="พิมพ์ keyword แล้วกด Enter หรือ ,"
-                                            style="min-width: 120px; outline: none; box-shadow: none;" />
-                                    </div>
-                                    <small class="form-text text-muted">พิมพ์หลายคำได้ เช่น “แรงดัน, boiler,
-                                        ไอน้ำ”</small>
-                                </div>
-                            </div>
-
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" @click="closeModal">Close</button>
@@ -100,19 +72,6 @@ export default {
         }
     },
     methods: {
-        addTag() {
-            const newTag = this.input.trim().replace(/,$/, '')
-            if (newTag && !this.tags.includes(newTag)) {
-                this.tags.push(newTag)
-            }
-            this.input = ''
-        },
-        handleKey(e) {
-            if (e.key === ',') {
-                e.preventDefault()
-                this.addTag()
-            }
-        },
         async loadData(id) {
             try {
                 const res = await axios.get(`https://localhost:5275/api/Questions/${id}`)
