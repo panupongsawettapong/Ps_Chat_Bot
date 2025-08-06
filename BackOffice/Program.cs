@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowNetlifyOrigin",
-        policy => policy.WithOrigins( "http://localhost:8080","https://peppy-tiramisu-91f4be.netlify.app")
+        policy => policy.WithOrigins("http://localhost:8080")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
         );

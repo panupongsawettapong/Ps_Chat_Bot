@@ -4,11 +4,11 @@ import { useStore } from "vuex";
 import Sidenav from "@/examples/Sidenav";
 import AppFooter from "@/examples/Footer.vue";
 import Navbar from "@/examples/Navbars/Navbar.vue";
-import CardCalendar from "./components/CardCalendar.vue";
-import CardEmail from "./components/CardEmail.vue";
-import CardToDo from "./components/CardToDo.vue";
-import CardPlayer from "./components/CardPlayer.vue";
-import CardMessage from "./components/CardMessage.vue";
+import CardCalendar from "./components/system/CardCalendar.vue";
+import CardEmail from "./components/system/CardEmail.vue";
+import CardToDo from "./components/system/CardToDo.vue";
+import CardPlayer from "./components/system/CardPlayer.vue";
+import CardMessage from "./components/system/CardMessage.vue";
 import setTooltip from "@/assets/js/tooltip.js";
 
 const body = document.getElementsByTagName("body")[0];

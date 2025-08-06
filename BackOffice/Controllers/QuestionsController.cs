@@ -28,6 +28,14 @@ namespace BackOffice.Controllers
          return Ok(questions);
     }
 
+    [HttpGet("Category")]
+    public async Task<IActionResult> GetCategory() {
+        List<Category> categories = await _context.Categories
+        .OrderByDescending(q => q.Created_At) // ← เรียงจากล่าสุด
+        .ToListAsync();
+        return Ok(categories);
+    }
+
     
 
     // ✅ GET: api/Questions/5 ← ตัวที่ Vue ใช้เรียก axios.get(`.../Questions/${id}`)
@@ -44,7 +52,7 @@ namespace BackOffice.Controllers
              return Ok(questions);
         }
 
-  // PUT: api/Questions/5
+        // PUT: api/Questions/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutQuestion(int id, Question question)
         {
@@ -138,9 +146,11 @@ namespace BackOffice.Controllers
                 return StatusCode(500, new { error = ex.Message });
             }
         }
-         private bool QuestionExists(int id)
-            {
-                return _context.Questions.Any(e => e.Id == id);
-            }
+
+        private bool QuestionExists(int id)
+        {
+            return _context.Questions.Any(e => e.Id == id);
+        }
+        
     }
 }

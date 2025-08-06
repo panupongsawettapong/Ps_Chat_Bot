@@ -146,7 +146,7 @@
 <script>
 import axios from 'axios';
 import ArgonButton from '@/components/ArgonButton.vue';
-import FormModal from '@/views/components/Modal.vue';
+import FormModal from '@/views/components/QuestionModal.vue';
 import ConfirmModal from '@/views/components/ConfirmModal.vue';
 import { BButton } from 'bootstrap-vue-next';
 

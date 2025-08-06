@@ -22,11 +22,8 @@
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Admin
               </th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                Question_Type
-              </th>
-               <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
-                Question_Title
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
+                Category Name
               </th>
               <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
                 Created_At
@@ -50,16 +47,10 @@
 
                 </div>
               </td>
+
               <td>
-                <div class="d-flex flex-column justify-content-center">
-                  <h6 class="mb-0 text-sm"> {{ q.question_Type }}</h6>
-                  <p class="text-xs text-secondary mb-0">
-                  </p>
-                </div>
-              </td>
-               <td>
                 <!-- <p class="text-xs font-weight-bold mb-0">Manager</p> -->
-                <p class="text-xs text-secondary mb-0">{{ q.question_Title }}</p>
+                <p class="text-xs text-secondary mb-0">{{ q.name }}</p>
               </td>
               <td class="align-middle text-center">
                 <span class="text-secondary text-xs font-weight-bold">{{ formatDateYMD(q.created_At) }}</span>
@@ -117,7 +108,7 @@ import ConfirmModal from '@/views/components/ConfirmModal.vue';
 import { BButton } from 'bootstrap-vue-next';
 
 export default {
-  name: 'QuestionsTable',
+  name: 'CategoriesTable',
   components: {
     ArgonButton,
     BButton,
@@ -126,7 +117,7 @@ export default {
   },
   data() {
     return {
-      questionsAll: [],       // ← เก็บทั้งหมด
+      categoryAll: [],       // ← เก็บทั้งหมด
       showModal: false,
       //isLoading: false,
       currentPage: 1,
@@ -137,12 +128,12 @@ export default {
   },
   computed: {
     totalPages() {
-      return Math.ceil(this.questionsAll.length / this.itemsPerPage);
+      return Math.ceil(this.categoryAll.length / this.itemsPerPage);
     },
     questionsPaginated() {
       const start = (this.currentPage - 1) * this.itemsPerPage;
       const end = start + this.itemsPerPage;
-      return this.questionsAll.slice(start, end);
+      return this.categoryAll.slice(start, end);
     }
   },
   mounted() {
@@ -152,12 +143,12 @@ export default {
     async fetchQuestions() {
       this.isLoading = true;
       try {
-        const res = await axios.get('https://localhost:5275/api/questions', {
+        const res = await axios.get('https://localhost:5275/api/category', {
           headers: {
             'Content-Type': 'application/json'
           }
         });
-        this.questionsAll = res.data;
+        this.categoryAll = res.data;
         console.log('API result:', res.data);
       } catch (error) {
         console.error('Error fetching questions:', error);
