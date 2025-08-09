@@ -162,7 +162,7 @@ export default {
     },
     async fetchCategory() {
       try {
-        const res = await axios.get('https://localhost:5275/api/category');
+        const res = await axios.get('https://peppy-tiramisu-91f4be.netlify.app/api/category');
         this.categoriesAll = res.data;
       } catch (error) {
         console.error('Error fetching categories:', error);

@@ -85,11 +85,11 @@ export default {
       try {
         if (this.editId) {
           // แก้ไขข้อมูล
-          await axios.put(`https://localhost:5275/api/Category/${this.editId}`, this.formData)
+          await axios.put('https://peppy-tiramisu-91f4be.netlify.app/api/Category/${this.editId}', this.formData)
           alert('แก้ไขข้อมูลเรียบร้อย')
         } else {
           // เพิ่มข้อมูลใหม่
-          await axios.post('https://localhost:5275/api/Category', this.formData)
+          await axios.post('https://peppy-tiramisu-91f4be.netlify.app/api/Category', this.formData)
           alert('บันทึกข้อมูลใหม่เรียบร้อย')
         }
         this.resetForm()

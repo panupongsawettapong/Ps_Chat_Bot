@@ -186,7 +186,7 @@ export default {
     async fetchQuestions() {
       this.isLoading = true;
       try {
-        const res = await axios.get('https://localhost:5275/api/questions', {
+        const res = await axios.get('https://peppy-tiramisu-91f4be.netlify.app/api/questions', {
           headers: {
             'Content-Type': 'application/json'
           }
