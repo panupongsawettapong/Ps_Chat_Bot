@@ -17,11 +17,18 @@
                 <label>ประเภทคำถาม</label>
                 <select class="form-select" v-model="formData.question_Type" required>
                   <option disabled value>- กรุณาเลือกประเภทคำถาม -</option>
+                  <option v-for="cat in categoriesAll" :key="cat.id" :value="cat.id">
+                    {{ cat.name }}
+                  </option>
+                </select>
+
+                <!--  <select class="form-select" v-model="formData.question_Type" required>
+                  <option disabled value>- กรุณาเลือกประเภทคำถาม -</option>
                   <option value="สมัครงาน">สมัครงาน</option>
                   <option value="คุณภาพ/มาตรฐาน">คุณภาพ/มาตรฐาน</option>
                   <option value="ข้อมูลทั่วไป">ข้อมูลทั่วไป</option>
                   <option value="อื่นๆ">อื่นๆ</option>
-                </select>
+                </select> -->
               </div>
               <div class="mb-3">
                 <label for="exampleFormControlInput1" class="form-label">หัวข้อคำถาม</label>
@@ -110,6 +117,9 @@ export default {
       }
     }
   },
+  mounted() {
+    this.fetchCategory();
+  },
   methods: {
     async loadData(id) {
       try {
@@ -148,6 +158,14 @@ export default {
       } catch (error) {
         console.error('เกิดข้อผิดพลาดในการบันทึก:', error)
         alert('เกิดข้อผิดพลาดในการบันทึกข้อมูล')
+      }
+    },
+    async fetchCategory() {
+      try {
+        const res = await axios.get('https://peppy-tiramisu-91f4be.netlify.app/api/category');
+        this.categoriesAll = res.data;
+      } catch (error) {
+        console.error('Error fetching categories:', error);
       }
     },
     closeModal() {

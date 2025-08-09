@@ -13,7 +13,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BackOffice")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD:obj/Debug/net9.0/BackOffice.AssemblyInfo.cs
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2c530e74887270da29da140ae0ee8a030189ccd")]
+=======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7be90438ea2d3f21319393e020104020f3bbc5fc")]
+>>>>>>> e789c2373348e69849ce62852fac71b4f6939f90:BackOffice/obj/Debug/net9.0/BackOffice.AssemblyInfo.cs
 [assembly: System.Reflection.AssemblyProductAttribute("BackOffice")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BackOffice")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

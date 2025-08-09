@@ -146,7 +146,7 @@
 <script>
 import axios from 'axios';
 import ArgonButton from '@/components/ArgonButton.vue';
-import FormModal from '@/views/components/Modal.vue';
+import FormModal from '@/views/components/QuestionModal.vue';
 import ConfirmModal from '@/views/components/ConfirmModal.vue';
 import { BButton } from 'bootstrap-vue-next';
 
@@ -186,7 +186,7 @@ export default {
     async fetchQuestions() {
       this.isLoading = true;
       try {
-        const res = await axios.get('https://localhost:5275/api/questions', {
+        const res = await axios.get('https://peppy-tiramisu-91f4be.netlify.app/api/questions', {
           headers: {
             'Content-Type': 'application/json'
           }
